@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Restore document images and extract text locally.">
+  <title>Document Restoration Agent</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Document Restoration Agent home">
+    <span class="brand-mark" aria-hidden="true">▤</span>
+    <span>Document <strong>Restoration Agent</strong></span>
+  </a>
+</header>
+<main class="container">
+  <section class="intro">
+    <p class="eyebrow">DOCUMENT RESTORATION</p>
+    <h1>Bring old documents <span>back into focus.</span></h1>
+    <p class="intro-copy">Improve faded, noisy, or blurry document images, then extract text in English or Tamil.</p>
+  </section>
+
+  <section class="panel upload-panel" aria-labelledby="upload-heading">
+    <div class="section-heading">
+      <div><h2 id="upload-heading">Upload a document</h2></div>
+      <span class="workflow-tag">Image restoration</span>
+    </div>
+    <label id="drop-zone" class="drop-zone" for="file-input">
+      <span class="upload-icon" aria-hidden="true">↑</span>
+      <strong>Drop your image here</strong>
+      <span>or <span class="browse-text">browse files</span></span>
+      <small>Supported: {{ allowed_extensions|join(', ') }} · Maximum {{ max_upload_mb }} MB</small>
+      <input id="file-input" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff" hidden>
+    </label>
+    <div id="selected-file" class="selected-file hidden">
+      <img id="file-thumb" alt="Selected document preview">
+      <div class="file-meta"><strong id="file-name"></strong><span id="file-size"></span></div>
+      <button id="remove-file" class="button button-quiet" type="button">Remove</button>
+    </div>
+    <div class="form-row">
+      <div class="field-group">
+        <label for="language-select">OCR language</label>
+        <select id="language-select">
+          <option value="english">English</option>
+          <option value="tamil">Tamil (தமிழ்)</option>
+        </select>
+        <p id="model-status" class="field-hint" role="status">Checking OCR model availability…</p>
+      </div>
+      <button id="restore-button" class="button button-primary" type="button" disabled>Restore document <span aria-hidden="true">→</span></button>
+    </div>
+    <div id="upload-message" class="message hidden" role="status"></div>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <div class="results-title"><div><h2>Restoration results</h2></div><button id="reset-button" class="button button-secondary" type="button">Start new document</button></div>
+    <div class="image-grid">
+      <article class="panel image-card"><div class="card-heading"><h3>Original image</h3><span class="tag">Before</span></div><div class="image-stage"><img id="original-image" alt="Original uploaded document"><p id="original-unavailable" class="image-note hidden">Preview unavailable for this format. You can still download it.</p></div><a id="download-original" class="text-link" href="#">Download original ↗</a></article>
+      <article class="panel image-card"><div class="card-heading"><h3>Restored image</h3><span id="enhanced-tag" class="tag tag-blue">Enhanced</span></div><div class="image-stage"><img id="enhanced-image" alt="Restored document image"><p id="enhanced-unavailable" class="image-note hidden">Preview unavailable for this format.</p></div><div class="image-actions"><button id="bold-image-button" class="button button-secondary" type="button" aria-pressed="false">Bold text</button><a id="download-enhanced" class="text-link" href="#">Download restored image ↓</a></div><p id="bold-image-message" class="message hidden" role="status"></p></article>
+    </div>
+    <div class="detail-grid">
+      <article class="panel"><div class="card-heading"><h3>Quality analysis</h3><span class="subtle">Heuristic indicators</span></div><div id="quality-content"></div></article>
+      <article class="panel"><div class="card-heading"><h3>Restoration operations</h3></div><div id="operations-content"></div></article>
+    </div>
+    <section class="panel ocr-panel">
+      <div class="section-heading"><div><h2>Extract document text</h2></div><span class="workflow-tag">OCR</span></div>
+      <div class="ocr-controls">
+        <div class="field-group"><label for="ocr-source">Read text from</label><select id="ocr-source"><option value="enhanced">Restored image</option><option value="original">Original image</option></select></div>
+        <button id="ocr-button" class="button button-primary" type="button">Extract text</button>
+      </div>
+      <div id="ocr-message" class="message hidden" role="status"></div>
+      <div id="text-result" class="text-result hidden">
+        <div class="card-heading"><h3>Extracted text</h3><div class="inline-actions"><button id="copy-text" class="button button-secondary" type="button" disabled>Copy text</button><a id="download-text" class="button button-secondary disabled" aria-disabled="true" href="#">Download .txt</a></div></div>
+        <pre id="extracted-text" class="extracted-text" lang="en" aria-label="Extracted document text"></pre>
+      </div>
+    </section>
+  </section>
+  <footer><span>Document Restoration Agent</span><span>Designed for careful document processing</span></footer>
+</main>
+<script src="{{ url_for('static', filename='js/util.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+-r requirements.txt
+# CPU OCR engine. For alternative platform/GPU setups, use PaddlePaddle's official install guide.
+paddlepaddle==3.2.0
+paddleocr>=3.3,<4

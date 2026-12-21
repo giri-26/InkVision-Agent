@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.env
+uploads/*
+!uploads/.gitkeep
+processed/*
+!processed/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.log
